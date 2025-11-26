@@ -1,0 +1,62 @@
+2
+Rôle de main() : c’est le point d’entrée de ton appli Dart/Flutter, c’est la première fonction exécutée. 
+
+runApp() : démarre l’application Flutter et affiche le widget que tu lui passes (ici MaterialApp) sur l’écran.
+
+MaterialApp : widget racine qui gère le thème, la navigation, l’AppBar par défaut, etc.
+
+home : c’est le widget principal affiché au lancement de l’appli (l’écran d’accueil).
+
+3
+Pourquoi StatefulWidget ?
+
+Tasks est un StatefulWidget parce qu’on va afficher et modifier une liste de tâches (ajout, suppression…). L’interface devra se reconstruire automatiquement quand les données changent.
+
+createState() et _TasksState
+
+createState() : crée l’objet state associé au widget.
+
+Elle retourne _TasksState, qui contient les données qui peuvent changer et la méthode build().
+
+Pourquoi _TasksState ?
+
+On sépare la déclaration du widget (Tasks) et sa logique d’état + UI (_TasksState).
+
+Le _ signifie privé dans Dart (accessible seulement dans ce fichier).
+
+Rôle de build()
+
+build() : méthode appelée par Flutter pour dessiner l’interface.
+
+Elle retourne un widget (ici un Scaffold avec une Column).
+
+- Pourquoi les propriétés de la classe Task sont considérés comme final ? Quel est
+l’objectif ?
+Les propriétés sont final car une tâche ne change pas d’identité une fois créée :
+
+son id, title, description, date, category restent fixes.
+
+Si on veut “modifier”, on créera plutôt une nouvelle instance.
+
+Pourquoi StatelessWidget ?
+
+TasksList ne gère pas son propre état : on lui passe une liste de tâches déjà préparée (tasks).
+
+La flèche =>
+
+itemBuilder: (ctx, index) => Text(tasks[index].title),
+
+=> = expression-bodied function (fonction fléchée).
+
+C’est une fonction anonyme / lambda qui retourne directement le résultat.
+Rôle de Card
+Card est un widget qui affiche un bloc avec une petite élévation (ombre)
+
+Rôle de ThemeData et AppBarTheme
+
+ThemeData : configure le thème global (couleurs, styles, etc.).
+
+AppBarTheme : spécifie des réglages par défaut pour toutes les AppBar (ici elevation: 0 → sans ombre).
+Pourquoi StatefulWidget ?
+
+On va gérer ce que l’utilisateur tape, valider, vider, fermer la fenêtre… → on a besoin d’un état.
